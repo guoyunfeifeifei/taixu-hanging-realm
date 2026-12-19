@@ -1,6 +1,3 @@
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '@fontsource/cormorant-garamond/latin-600.css';
-import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import './video.css';
 
 import * as THREE from 'three';
@@ -30,55 +27,75 @@ const DURATION = 28.0;
 const TOTAL_FRAMES = Math.round(FPS * DURATION); // 672
 const W = 1920, H = 1080;
 const LOGIN = 'guoyun' + 'fei'.repeat(3);
-const SITE_URL = LOGIN + '.github.io/taixu-hanging-realm';
+const SITE_BASE = LOGIN + '.github.io/taixu-hanging-realm';
+const LANG = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const IS_ZH = LANG === 'zh';
+const SITE_URL = SITE_BASE + (IS_ZH ? '/zh.html' : '');
 const CUT_FADE = 0.22; // seconds each side of a cut
 
-const SHOTS = [
-  {
-    id: 's01', index: '01', type: 'EXTREME WIDE', moodLabel: 'DAWN', theme: 'dawn', start: 0.0, end: 4.5,
-    cam: { p0: [260, 380, 1860], p1: [100, 268, 1400], t0: [-14, 166, -22], t1: [4, 232, -38], f0: 37, f1: 44 }
+const COPY = {
+  en: {
+    ltNumFmt: (index) => 'SHOT ' + index,
+    loader: {
+      clouds: 'Gathering clouds...',
+      peaks: 'Raising the peaks...',
+      water: 'Drawing water and sky-falls...',
+      palaces: 'Building the palaces...',
+      trees: 'Planting pines and peach trees...',
+      life: 'Setting travelers and cranes in motion...'
+    },
+    shots: {
+      s01: { type: 'EXTREME WIDE', moodLabel: 'DAWN' },
+      s02: { type: 'MEDIUM', moodLabel: 'CELADON', title: 'The Cloud Stair', line: 'Stone steps climb a thousand feet; travelers pass like seeds of dust.' },
+      s03: { type: 'MEDIUM', moodLabel: 'CELADON', title: 'Mirror Lake', line: 'A cascade falls from the palace; a pavilion floats on the mirror.' },
+      s04: { type: 'CLOSE', moodLabel: 'DUSK', title: 'Peach Blossom Village', line: 'Petals drift past lantern light while the old tree keeps its years.' },
+      s05: { type: 'EXTREME CLOSE-UP', moodLabel: 'DUSK', title: 'A Grain of Dust', line: 'One lantern, a few stone steps, and a mountain that does not notice.' },
+      s06: { type: 'MEDIUM WIDE', moodLabel: 'DUSK', title: 'Bridge to Penglai', line: 'A stone span crosses the blue void; lanterns wake one by one.' },
+      s07: { type: 'WIDE', moodLabel: 'MOONLIT', title: 'Sea of Clouds', line: 'Three floating isles, a thousand lanterns, one piece of jade in the dark.' },
+      s08: { type: 'END CARD', moodLabel: 'MOONLIT' }
+    }
   },
-  {
-    id: 's02', index: '02', type: 'MEDIUM', moodLabel: 'CELADON', theme: 'qinglan', start: 4.5, end: 8.25,
-    title: 'The Cloud Stair',
-    line: 'Stone steps climb a thousand feet; travelers pass like seeds of dust.',
-    cam: { p0: [-394, 202, 316], p1: [-326, 176, 252], t0: [-152, 184, 24], t1: [-132, 190, 2], f0: 42, f1: 39 }
-  },
-  {
-    id: 's03', index: '03', type: 'MEDIUM', moodLabel: 'CELADON', theme: 'qinglan', start: 8.25, end: 12.0,
-    title: 'Mirror Lake',
-    line: 'A cascade falls from the palace; a pavilion floats on the mirror.',
-    cam: { p0: [182, 150, 364], p1: [66, 122, 300], t0: [-68, 124, 44], t1: [-84, 134, 34], f0: 48, f1: 46 }
-  },
-  {
-    id: 's04', index: '04', type: 'CLOSE', moodLabel: 'DUSK', theme: 'dusk', start: 12.0, end: 15.5,
-    title: 'Peach Blossom Village',
-    line: 'Petals drift past lantern light while the old tree keeps its years.',
-    cam: { p0: [140, 174, 364], p1: [204, 152, 322], t0: [322, 116, 140], t1: [344, 106, 146], f0: 45, f1: 39 }
-  },
-  {
-    id: 's05', index: '05', type: 'EXTREME CLOSE-UP', moodLabel: 'DUSK', theme: 'dusk', start: 15.5, end: 18.5,
-    title: 'A Grain of Dust',
-    line: 'One lantern, a few stone steps, and a mountain that does not notice.',
-    walker: true
-  },
-  {
-    id: 's06', index: '06', type: 'MEDIUM WIDE', moodLabel: 'DUSK', theme: 'dusk', start: 18.5, end: 22.0,
-    title: 'Bridge to Penglai',
-    line: 'A stone span crosses the blue void; lanterns wake one by one.',
-    cam: { p0: [548, 184, 302], p1: [676, 218, 300], t0: [758, 172, 20], t1: [806, 174, -4], f0: 41, f1: 38.5 }
-  },
-  {
-    id: 's07', index: '07', type: 'WIDE', moodLabel: 'MOONLIT', theme: 'moon', start: 22.0, end: 25.0,
-    title: 'Sea of Clouds',
-    line: 'Three floating isles, a thousand lanterns, one piece of jade in the dark.',
-    cam: { p0: [430, 832, 1768], p1: [520, 724, 1610], t0: [0, 160, -24], t1: [0, 150, -10], f0: 44, f1: 42 }
-  },
-  {
-    id: 's08', index: '08', type: 'END CARD', moodLabel: 'MOONLIT', theme: 'moon', start: 25.0, end: 28.0, endCard: true,
-    cam: { p0: [520, 724, 1610], p1: [560, 688, 1556], t0: [0, 150, -10], t1: [0, 152, -8], f0: 42, f1: 42 }
+  zh: {
+    ltNumFmt: (index) => '第 ' + index + ' 镜',
+    loader: {
+      clouds: '聚云成海…',
+      peaks: '拔起群峰…',
+      water: '引水成瀑…',
+      palaces: '起宫阙楼台…',
+      trees: '植松种桃…',
+      life: '点染行人仙鹤…'
+    },
+    shots: {
+      s01: { type: '大远景', moodLabel: '晨曦' },
+      s02: { type: '中景', moodLabel: '青岚', title: '云梯问天', line: '石阶盘千仞，行人一芥微。' },
+      s03: { type: '中景', moodLabel: '青岚', title: '天池镜影', line: '水底流霞色，亭浮明镜中。' },
+      s04: { type: '近景', moodLabel: '暮金', title: '桃源人家', line: '阡陌桑竹里，桃夭不知年。' },
+      s05: { type: '特写', moodLabel: '暮金', title: '一芥行人', line: '一盏灯，几级石阶，一座不曾留意的山。' },
+      s06: { type: '中远景', moodLabel: '暮金', title: '蓬莱飞阁', line: '一桥横碧落，飞阁出云来。' },
+      s07: { type: '远景', moodLabel: '月夜', title: '云海俯瞰', line: '忽闻海上有仙山，山在虚无缥缈间。' },
+      s08: { type: '片尾', moodLabel: '月夜' }
+    }
   }
-];
+};
+const T = COPY[LANG];
+
+const SHOTS = [
+  { id: 's01', index: '01', theme: 'dawn', start: 0.0, end: 4.5,
+    cam: { p0: [260, 380, 1860], p1: [100, 268, 1400], t0: [-14, 166, -22], t1: [4, 232, -38], f0: 37, f1: 44 } },
+  { id: 's02', index: '02', theme: 'qinglan', start: 4.5, end: 8.25,
+    cam: { p0: [-394, 202, 316], p1: [-326, 176, 252], t0: [-152, 184, 24], t1: [-132, 190, 2], f0: 42, f1: 39 } },
+  { id: 's03', index: '03', theme: 'qinglan', start: 8.25, end: 12.0,
+    cam: { p0: [182, 150, 364], p1: [66, 122, 300], t0: [-68, 124, 44], t1: [-84, 134, 34], f0: 48, f1: 46 } },
+  { id: 's04', index: '04', theme: 'dusk', start: 12.0, end: 15.5,
+    cam: { p0: [140, 174, 364], p1: [204, 152, 322], t0: [322, 116, 140], t1: [344, 106, 146], f0: 45, f1: 39 } },
+  { id: 's05', index: '05', theme: 'dusk', start: 15.5, end: 18.5, walker: true },
+  { id: 's06', index: '06', theme: 'dusk', start: 18.5, end: 22.0,
+    cam: { p0: [548, 184, 302], p1: [676, 218, 300], t0: [758, 172, 20], t1: [806, 174, -4], f0: 41, f1: 38.5 } },
+  { id: 's07', index: '07', theme: 'moon', start: 22.0, end: 25.0,
+    cam: { p0: [430, 832, 1768], p1: [520, 724, 1610], t0: [0, 160, -24], t1: [0, 150, -10], f0: 44, f1: 42 } },
+  { id: 's08', index: '08', theme: 'moon', start: 25.0, end: 28.0, endCard: true,
+    cam: { p0: [520, 724, 1610], p1: [560, 688, 1556], t0: [0, 150, -10], t1: [0, 152, -8], f0: 42, f1: 42 } }
+].map((shot) => ({ ...shot, ...T.shots[shot.id] }));
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -174,13 +191,40 @@ function applyTheme(id) {
   life.applyTheme(t);
 }
 
-async function buildWorld() {
-  await Promise.all([
-    document.fonts.load('600 44px "Cormorant Garamond"', 'CELESTIAL PALACE GATE OF HEAVEN'),
-    document.fonts.load('italic 500 28px "Cormorant Garamond"', 'A world adrift above the clouds'),
-    document.fonts.load('600 20px "Cormorant Garamond"', 'EXTREME WIDE CELADON MOONLIT')
-  ]).catch(() => {});
+const ZH_PLAQUE_TEXT = '南天门承露殿紫宸殿天阙宫映月亭瀛洲台';
+const ZH_FONT_TEXT = IS_ZH
+  ? [document.body.innerText, JSON.stringify(T), ZH_PLAQUE_TEXT, '第镜太虚悬境0123456789/:·. ', SITE_URL].join(' ').replace(/\s+/g, ' ').trim()
+  : '';
+
+async function loadFonts() {
+  if (IS_ZH) {
+    await Promise.all([
+      import('@fontsource/noto-serif-sc/400.css'),
+      import('@fontsource/noto-serif-sc/600.css'),
+      import('@fontsource/ma-shan-zheng/400.css')
+    ]).catch(() => {});
+    await Promise.all([
+      document.fonts.load('400 58px "Ma Shan Zheng"', ZH_FONT_TEXT),
+      document.fonts.load('600 24px "Noto Serif SC"', ZH_FONT_TEXT),
+      document.fonts.load('400 24px "Noto Serif SC"', ZH_FONT_TEXT)
+    ]).catch(() => {});
+  } else {
+    await Promise.all([
+      import('@fontsource/cormorant-garamond/latin-500.css'),
+      import('@fontsource/cormorant-garamond/latin-600.css'),
+      import('@fontsource/cormorant-garamond/latin-500-italic.css')
+    ]).catch(() => {});
+    await Promise.all([
+      document.fonts.load('600 44px "Cormorant Garamond"', 'CELESTIAL PALACE GATE OF HEAVEN'),
+      document.fonts.load('italic 500 28px "Cormorant Garamond"', 'A world adrift above the clouds'),
+      document.fonts.load('600 20px "Cormorant Garamond"', 'EXTREME WIDE CELADON MOONLIT')
+    ]).catch(() => {});
+  }
   await document.fonts.ready.catch(() => {});
+}
+
+async function buildWorld() {
+  await loadFonts();
 
   const canvas = $('film-canvas');
   renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
@@ -221,28 +265,28 @@ async function buildWorld() {
     pointLights.push(pl);
   }
 
-  setBoot('Gathering clouds...');
+  setBoot(T.loader.clouds);
   const cloudTextures = makeCloudTextures();
   const fallMist = getFallMist();
   sky = new SkySystem(scene, cloudTextures, fallMist);
 
-  setBoot('Raising the peaks...');
+  setBoot(T.loader.peaks);
   await nextPaint();
   scene.add(createMainIsland());
   scene.add(createIslet(ISLETS.east, { rings: 38, sectors: 108, vRings: 20 }));
   scene.add(createIslet(ISLETS.west, { rings: 36, sectors: 104, vRings: 20 }));
   scene.add(createDistantIslands());
 
-  setBoot('Drawing water and sky-falls...');
+  setBoot(T.loader.water);
   await nextPaint();
   water = new WaterSystem(scene);
 
-  setBoot('Building the palaces...');
+  setBoot(T.loader.palaces);
   await nextPaint();
   lanterns = new LanternSystem();
-  const architecture = createArchitecture(scene, lanterns, 'en');
+  const architecture = createArchitecture(scene, lanterns, LANG);
 
-  setBoot('Planting pines and peach trees...');
+  setBoot(T.loader.trees);
   await nextPaint();
   vegetation = createVegetation(scene);
 
@@ -250,7 +294,7 @@ async function buildWorld() {
   lanterns.collect(vegetation.group);
   scene.add(lanterns.finalize());
 
-  setBoot('Setting travelers and cranes in motion...');
+  setBoot(T.loader.life);
   await nextPaint();
   life = new LifeSystem(scene);
 
@@ -352,7 +396,7 @@ function updateOverlay(t, shot) {
     lowerOp = uIn * uOut;
     lowerY = (1 - uIn) * 20;
     if (lowerOp > 0.0005) {
-      el.ltNum.textContent = 'SHOT ' + shot.index;
+      el.ltNum.textContent = T.ltNumFmt(shot.index);
       el.ltType.textContent = shot.type;
       el.ltMood.textContent = shot.moodLabel;
       el.ltTitle.textContent = shot.title;
@@ -411,7 +455,7 @@ function renderAt(t) {
 // Public capture API
 // ---------------------------------------------------------------------------
 window.__VIDEO_APP = {
-  FPS, DURATION, TOTAL_FRAMES, W, H, SITE_URL,
+  FPS, DURATION, TOTAL_FRAMES, W, H, SITE_URL, edition: LANG, lang: LANG,
   get ready() { return ready; },
   shots: SHOTS.map((s) => ({ id: s.id, index: s.index, type: s.type, theme: s.theme, start: s.start, end: s.end, title: s.title || null })),
   setTime(t) { const v = Number(t) || 0; renderAt(v); return lastT; },

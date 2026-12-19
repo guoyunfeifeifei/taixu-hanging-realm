@@ -5,7 +5,9 @@ dist
 
 # Film working files (the MP4, WAV and frame sequence stay local)
 video/frames/
+video/frames-zh/
 video/audio/
+video/audio-zh/
 video/preview/
 video/qa/
 video/render.log

@@ -1,0 +1,34 @@
+{
+  "file": "the-hanging-realm-zh.mp4",
+  "edition": "zh",
+  "title": "太虚悬境",
+  "language": "zh-CN",
+  "duration": 28,
+  "sizeBytes": 42691939,
+  "bitrate": 12197696,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pixFmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 672,
+    "colorRange": "tv",
+    "colorSpace": "bt709",
+    "colorPrimaries": "bt709",
+    "colorTransfer": "bt709"
+  },
+  "audio": {
+    "codec": "aac",
+    "profile": "LC",
+    "sampleRate": 48000,
+    "channels": 2,
+    "channelLayout": "stereo",
+    "bitrate": 192233,
+    "loudnessLUFS": -16.04,
+    "truePeakDBTP": -2.18,
+    "lra": 3.1
+  },
+  "siteUrlInFilm": "guoyunfeifeifei.github.io/taixu-hanging-realm/zh.html"
+}

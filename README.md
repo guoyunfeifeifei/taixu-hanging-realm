@@ -18,13 +18,25 @@ Both pages share the same WebGL scene and differ only in copy. A globe button in
 
 ## Film
 
-A 28 second English-only film, *The Hanging Realm*, was rendered from this world at 1920 × 1080 and 24 fps with an original procedural soundtrack. The storyboard moves through extreme wide, medium, close and extreme close-up shots.
+Two 28 second films, English and Chinese, were rendered from this world at 1920 × 1080 and 24 fps with the same original procedural soundtrack. Both move through extreme wide, medium, close and extreme close-up shots.
+
+**English edition, *The Hanging Realm*** (`video.html`)
 
 - Final film (kept locally, not committed because of size): `video/final/the-hanging-realm.mp4` (28.00 s, 672 frames, H.264 High, yuv420p, BT.709, AAC 48 kHz stereo, about -16 LUFS).
 - Storyboard: `video/storyboard.md` and `video/storyboard.jpg`.
 - Poster: `video/poster.jpg`.
 - QA contact sheet and stills: `video/qa-sheet.jpg` and `video/stills/`.
-- Rebuild the film: `npm run video` (requirements and pipeline details in `video/README.md`).
+- Rebuild: `npm run video`.
+
+**Chinese edition, 《太虚悬境》** (`video-zh.html`)
+
+- Final film (kept locally, not committed because of size): `video/final/the-hanging-realm-zh.mp4` (28.00 s, 672 frames, H.264 High, yuv420p, BT.709, AAC 48 kHz stereo, about -16 LUFS; Chinese on-screen copy, Chinese building plaques and a Chinese end card linking to `/zh.html`).
+- Storyboard: `video/storyboard.zh.md` and `video/storyboard-zh.jpg`.
+- Poster: `video/poster-zh.jpg`.
+- QA contact sheet and stills: `video/qa-sheet-zh.jpg` and `video/stills-zh/`.
+- Rebuild: `npm run video:zh`.
+
+Requirements and pipeline details are in `video/README.md`.
 
 ![Storyboard](video/storyboard.jpg)
 
@@ -153,10 +165,10 @@ scripts/
   browser.mjs               local Chromium lookup used by the test scripts
   shoot.mjs                 starts vite preview and captures the stills in screenshots/
   qa.mjs                    bilingual desktop and mobile smoke test
-  video-render.mjs          frame capture, soundtrack render, loudnorm encode and QA for the film
-  video_graphics.py         storyboard sheet and QA contact sheet
-video.html, src/video.*     fixed 1920x1080 English capture stage, overlays and Web Audio soundtrack
-video/                      storyboard, poster, stills, QA sheet and local final MP4
+  video-render.mjs          frame capture, soundtrack render, loudnorm encode and QA for both film editions
+  video_graphics.py         storyboard sheets and QA contact sheets for both editions
+video.html, video-zh.html, src/video.*  fixed 1920x1080 capture stages (English / Chinese), overlays and Web Audio soundtrack
+video/                      storyboards, posters, stills, QA sheets and local final MP4s
 screenshots/                final captured stills
 ```
 

@@ -18,15 +18,25 @@
 
 ## 影片
 
-基于同一场景渲染了 28 秒全英文影片《The Hanging Realm》，1920×1080、24fps，配有程序化合成的原创配乐。分镜依次覆盖远景、中景、近景与特写。
+基于同一场景渲染了 28 秒的英文版与中文版两部影片，均为 1920×1080、24fps，共用同一原创程序化配乐，分镜依次覆盖远景、中景、近景与特写。
+
+**英文版《The Hanging Realm》**（`video.html`）
 
 - 成片（本地保留，未提交到仓库）：`video/final/the-hanging-realm.mp4`，28.00 秒、672 帧，H.264 High、yuv420p、BT.709，AAC 48kHz 立体声，约 -16 LUFS。
 - 分镜文档与分镜图：`video/storyboard.md`、`video/storyboard.jpg`。
 - 海报：`video/poster.jpg`。
 - QA 抽帧图与静帧：`video/qa-sheet.jpg`、`video/stills/`。
-- 重新渲染：`npm run video`（环境要求与流程见 `video/README.md`）。
+- 重新渲染：`npm run video`。
 
-![Storyboard](video/storyboard.jpg)
+**中文版《太虚悬境》**（`video-zh.html`）
+
+- 成片（本地保留，未提交到仓库）：`video/final/the-hanging-realm-zh.mp4`，28.00 秒、672 帧，H.264 High、yuv420p、BT.709，AAC 48kHz 立体声，约 -16 LUFS；画面文案、片头片尾与建筑牌匾均为中文，片尾指向中文版页面 `/zh.html`。
+- 分镜文档与分镜图：`video/storyboard.zh.md`、`video/storyboard-zh.jpg`。
+- 海报：`video/poster-zh.jpg`。
+- QA 抽帧图与静帧：`video/qa-sheet-zh.jpg`、`video/stills-zh/`。
+- 重新渲染：`npm run video:zh`。
+
+环境要求与完整流程见 `video/README.md`。
 
 ## 运行
 
@@ -153,10 +163,10 @@ scripts/
   browser.mjs               测试脚本共用的本机浏览器查找工具
   shoot.mjs                 自带预览服务并截取 screenshots/
   qa.mjs                    双语桌面端与移动端冒烟测试
-  video-render.mjs          影片逐帧截图、配乐渲染、响度归一编码与 QA
-  video_graphics.py         分镜图与 QA 抽帧图合成
-video.html, src/video.*     1920×1080 全英文固定舞台、字幕叠加与离线配乐
-video/                      分镜、海报、静帧、QA 图与本地成片 MP4
+  video-render.mjs          双语影片逐帧截图、配乐渲染、响度归一编码与 QA
+  video_graphics.py         双语分镜图与 QA 抽帧图合成
+video.html, video-zh.html, src/video.*  1920×1080 英文版 / 中文版固定舞台、字幕叠加与离线配乐
+video/                      双语分镜、海报、静帧、QA 图与本地成片 MP4
 screenshots/                最终截图
 ```
 

@@ -52,3 +52,29 @@ body { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--paper); -
 #boot.hidden { display: none; }
 .boot-mark { font-size: 22px; font-weight: 600; letter-spacing: 0.36em; color: var(--gold); margin-bottom: 16px; }
 .boot-note { font-size: 20px; font-style: italic; color: rgba(255, 244, 226, 0.7); }
+
+/* ---------------------------------------------------------------------------
+   Chinese edition typography (video-zh.html, lang="zh-CN")
+   --------------------------------------------------------------------------- */
+html[lang="zh-CN"] body { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; }
+html[lang="zh-CN"] .film-brand span { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 31px; font-weight: 400; letter-spacing: 0.14em; line-height: 1; text-transform: none; }
+html[lang="zh-CN"] .film-slate { font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; text-transform: none; }
+html[lang="zh-CN"] .title-kicker { font-family: 'Noto Serif SC', serif; font-size: 23px; font-weight: 600; letter-spacing: 0.42em; padding-left: 0.42em; margin-bottom: 22px; }
+html[lang="zh-CN"] .title-card h1 { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 208px; line-height: 1.04; font-weight: 400; letter-spacing: 0.06em; padding-left: 0.06em; }
+html[lang="zh-CN"] .title-sub { font-family: 'Noto Serif SC', serif; font-style: normal; font-size: 34px; font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; margin-top: 26px; }
+html[lang="zh-CN"] .lower-third { max-width: 1420px; }
+html[lang="zh-CN"] .lt-kicker { font-family: 'Noto Serif SC', serif; font-size: 20px; font-weight: 600; letter-spacing: 0.24em; margin-bottom: 14px; }
+html[lang="zh-CN"] .lt-kicker i { width: 4px; height: 4px; }
+html[lang="zh-CN"] .lower-third h2 { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 108px; font-weight: 400; line-height: 1.06; letter-spacing: 0.05em; margin-bottom: 14px; filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5)); }
+html[lang="zh-CN"] .lt-line { font-family: 'Noto Serif SC', serif; font-style: normal; font-size: 35px; line-height: 1.4; font-weight: 400; letter-spacing: 0.14em; color: rgba(255, 246, 232, 0.94); }
+html[lang="zh-CN"] .end-kicker { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.42em; padding-left: 0.42em; margin-bottom: 26px; }
+html[lang="zh-CN"] .end-card h1 { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 200px; line-height: 1.04; font-weight: 400; letter-spacing: 0.06em; padding-left: 0.06em; }
+html[lang="zh-CN"] .end-sub { font-family: 'Noto Serif SC', serif; font-style: normal; font-size: 34px; font-weight: 400; letter-spacing: 0.28em; padding-left: 0.28em; margin-top: 22px; }
+html[lang="zh-CN"] .end-rule { margin: 32px auto 28px; }
+html[lang="zh-CN"] .end-meta { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: none; margin-bottom: 22px; }
+html[lang="zh-CN"] .end-url { font-family: 'Noto Serif SC', serif; font-size: 30px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 14px; }
+html[lang="zh-CN"] .end-alt { font-family: 'Noto Serif SC', serif; font-size: 21px; font-weight: 400; letter-spacing: 0.12em; }
+html[lang="zh-CN"] .end-credit { font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.22em; text-transform: none; margin-top: 34px; }
+html[lang="zh-CN"] .film-time { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 600; letter-spacing: 0.1em; }
+html[lang="zh-CN"] .boot-mark { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 48px; font-weight: 400; letter-spacing: 0.24em; padding-left: 0.24em; }
+html[lang="zh-CN"] .boot-note { font-family: 'Noto Serif SC', serif; font-style: normal; letter-spacing: 0.16em; }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1" />
+    <title>太虚悬境 · 中文版影片渲染台</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/video.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="film-canvas" width="1920" height="1080"></canvas>
+      <div class="film-scrim film-scrim-top" id="scrim-top"></div>
+      <div class="film-scrim film-scrim-bottom" id="scrim-bottom"></div>
+      <div class="film-vignette" id="film-vignette"></div>
+      <div class="film-grain" id="film-grain"></div>
+
+      <header class="film-head" id="film-head">
+        <div class="film-brand">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="28.5" cy="11.5" r="5" fill="#ffdca4"/><path d="M5.5 31.5l7.2-11.4 5.2 6.2 6.4-10.4 10.2 15.6" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 36.5c6.2-3.2 10.4-3.2 15.2 0s9 3.2 14.8 0" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span>太虚悬境</span>
+        </div>
+        <div class="film-slate">
+          <span id="slate-shot">01 / 07</span><i></i><span id="slate-type">大远景</span><i></i><span id="slate-mood">晨曦</span>
+        </div>
+      </header>
+
+      <section class="title-card" id="title-card">
+        <div class="title-kicker" id="title-kicker">太虚 · 云上青绿山水</div>
+        <h1 id="title-main">太虚悬境</h1>
+        <p class="title-sub" id="title-sub">浮于云海之上的万里江山</p>
+      </section>
+
+      <section class="lower-third" id="lower-third">
+        <div class="lt-kicker"><span id="lt-num">第 02 镜</span><i></i><span id="lt-type">中景</span><i></i><span id="lt-mood">青岚</span></div>
+        <h2 id="lt-title">云梯问天</h2>
+        <p class="lt-line" id="lt-line"></p>
+      </section>
+
+      <section class="end-card" id="end-card">
+        <div class="end-kicker" id="end-kicker">程序化生成的青绿山水长卷</div>
+        <h1 id="end-title">太虚悬境</h1>
+        <p class="end-sub" id="end-sub">浮于云海之上的万里江山。</p>
+        <div class="end-rule" id="end-rule"></div>
+        <div class="end-meta" id="end-meta">六景 · 四重天光 · 一座悬空之境</div>
+        <div class="end-url" id="end-url"></div>
+        <div class="end-alt" id="end-alt">中文版见上址 · 英文版见站点首页</div>
+        <div class="end-credit" id="end-credit">程序化世界、镜头与声音 · 全部由代码生成</div>
+      </section>
+
+      <footer class="film-foot" id="film-foot">
+        <div class="film-progress"><i id="film-progress-fill"></i></div>
+        <div class="film-time"><span id="film-time-cur">00:00</span> / 00:28</div>
+      </footer>
+
+      <div id="black-fade"></div>
+      <div id="boot"><div class="boot-inner"><div class="boot-mark">太虚悬境</div><div class="boot-note" id="boot-note">正在铺展青绿长卷…</div></div></div>
+    </div>
+    <script type="module" src="./src/video.js"></script>
+  </body>
+</html>
