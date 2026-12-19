@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1e33" />
+    <meta name="description" content="The Hanging Realm: a colossal Chinese shanshui fairyland suspended above a sea of clouds. Sky Pillar Peak, the Celestial Palace, Mirror Lake, Peach Blossom Village and Penglai Pagoda, all generated procedurally with Three.js." />
+    <title>The Hanging Realm · A Chinese Landscape Above the Clouds</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" hreflang="en" href="./assets/index-YPi-aC0t.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./assets/zh-DVk_leFv.html" />
+    <link rel="alternate" hreflang="x-default" href="./assets/index-YPi-aC0t.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Hanging Realm · A Chinese Landscape Above the Clouds" />
+    <meta property="og:description" content="A vast blue-green world adrift above the clouds. Every peak, roof tile, cloud bank, crane and lantern is generated procedurally with Three.js." />
+    <meta property="og:url" content="https://guoyunfeifeifei.github.io/taixu-hanging-realm/" />
+    <meta property="og:image" content="https://guoyunfeifeifei.github.io/taixu-hanging-realm/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="./assets/main-BCYpAPdm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BoFaBXm-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="The Hanging Realm: a colossal blue-green Chinese landscape floating above a sea of clouds, with palaces, a mirror lake, a peach blossom village, stone bridges and a nine-tier pagoda, all inhabited by tiny travelers."></canvas>
+
+      <div class="atmosphere" aria-hidden="true">
+        <div class="shade shade-top"></div>
+        <div class="shade shade-bottom"></div>
+        <div class="vignette"></div>
+        <div class="grain" id="grain"></div>
+      </div>
+
+      <header class="brand ui-item">
+        <div class="seal seal-en" aria-hidden="true"><svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="28.5" cy="11.5" r="5" fill="#ffe1a8"/><path d="M5.5 31.5l7.2-11.4 5.2 6.2 6.4-10.4 10.2 15.6" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 36.5c6.2-3.2 10.4-3.2 15.2 0s9 3.2 14.8 0" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <div class="brand-text">
+          <div class="eyebrow"><span class="en">TAIXU · CELESTIAL LANDSCAPE</span><i></i><span>A WORLD ABOVE THE CLOUDS</span></div>
+          <h1>The Hanging Realm</h1>
+          <p class="sub">A vast blue-green world adrift above the clouds</p>
+        </div>
+      </header>
+
+      <div class="topbar ui-item">
+        <div class="theme-switch" id="theme-switch" role="group" aria-label="Lighting moods"></div>
+        <div class="top-actions">
+          <button id="btn-audio" class="icon-btn" type="button" aria-pressed="false" title="Sound: mountain wind, water and guqin-like strings (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path class="wave" d="M15 9.2c1.2 1 1.2 4.6 0 5.6M17.6 6.8c2.6 2.3 2.6 8.1 0 10.4"/></svg>
+            <span>Sound</span>
+          </button>
+          <button id="btn-tour" class="icon-btn" type="button" aria-pressed="false" title="Tour all six views automatically (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+            <span>Tour</span>
+          </button>
+          <a id="lang-switch" class="icon-btn lang-btn" href="./zh.html" hreflang="zh-CN" title="Chinese edition" aria-label="Switch to Chinese edition">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9S14.8 18.4 12 21c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z"/></svg>
+            <span lang="zh-CN">中文</span>
+          </a>
+          <button id="btn-hide" class="icon-btn icon-only" type="button" title="Hide interface (H)" aria-label="Hide interface">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2S21.5 12 21.5 12s-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="view-copy ui-item" aria-live="polite">
+        <div class="view-kicker">
+          <span class="view-index" id="view-index">I</span>
+          <i></i>
+          <span class="view-en" id="view-en">THE HANGING REALM</span>
+        </div>
+        <h2 id="view-title">The Hanging Realm</h2>
+        <p class="verse" id="view-verse">A jade realm hung in the nine skies, ten thousand peaks rising into the blue.</p>
+        <p class="desc" id="view-desc">A vast blue-green world adrift above the clouds. Sky Pillar Peak, the Celestial Palace, Peach Blossom Village and Penglai Pagoda sit together in one view.</p>
+      </section>
+
+      <nav class="views ui-item" id="views" aria-label="Views"></nav>
+
+      <div class="hint ui-item" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="5.5"/><path d="M12 7v3.2"/></svg>
+        <span>Drag to orbit</span><i></i><span>Scroll to zoom</span><i></i><span>Right-drag to pan</span>
+      </div>
+
+      <button id="btn-show" class="icon-btn icon-only show-ui-btn" type="button" title="Show interface (H)" aria-label="Show interface">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2S21.5 12 21.5 12s-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+      </button>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-sun" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-back" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-mid" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-front" aria-hidden="true"></div>
+        <div class="loader-inner">
+          <div class="loader-seal seal-en" aria-hidden="true"><svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="28.5" cy="11.5" r="5" fill="#ffe1a8"/><path d="M5.5 31.5l7.2-11.4 5.2 6.2 6.4-10.4 10.2 15.6" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 36.5c6.2-3.2 10.4-3.2 15.2 0s9 3.2 14.8 0" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+          <div class="loader-title">The Hanging Realm</div>
+          <div class="loader-sub">Clouds into mountains <span>·</span> Mist into rivers <span>·</span> A world hung in the sky</div>
+          <div class="loader-bar"><i></i></div>
+          <div class="loader-note" id="loader-note">Unrolling the landscape...</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <noscript><div class="noscript">This realm needs JavaScript and WebGL to unfold.</div></noscript>
+    </div>
+  </body>
+</html>

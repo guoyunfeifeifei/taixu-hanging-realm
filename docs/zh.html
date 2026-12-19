@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1e33" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" hreflang="en" href="./assets/index-YPi-aC0t.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./assets/zh-DVk_leFv.html" />
+    <link rel="alternate" hreflang="x-default" href="./assets/index-YPi-aC0t.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="太虚悬境 · 云上青绿山水" />
+    <meta property="og:description" content="悬浮于云海之上的宏大中国山水仙境：天柱峰、天阙宫、天池、桃源村、蓬莱塔与四条瀑布，全部由 Three.js 程序化生成。" />
+    <meta property="og:url" content="https://guoyunfeifeifei.github.io/taixu-hanging-realm/zh.html" />
+    <meta property="og:image" content="https://guoyunfeifeifei.github.io/taixu-hanging-realm/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="太虚悬境 —— 一座悬浮于云海之上的青绿山水仙境。天柱峰、天阙宫、天池、桃源村、蓬莱塔与三岛悬瀑，全部由 Three.js 程序化生成。" />
+    <title>太虚悬境 · 云上青绿山水</title>
+    <script type="module" crossorigin src="./assets/main-BCYpAPdm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BoFaBXm-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="太虚悬境：一座悬浮在云海之上的宏大青绿山水世界，山间有宫阙、天池、桃源村、石桥与九重宝塔，微小的人行走其间。"></canvas>
+
+      <div class="atmosphere" aria-hidden="true">
+        <div class="shade shade-top"></div>
+        <div class="shade shade-bottom"></div>
+        <div class="vignette"></div>
+        <div class="grain" id="grain"></div>
+      </div>
+
+      <header class="brand ui-item">
+        <div class="seal" aria-hidden="true"><span>太</span><span>虚</span></div>
+        <div class="brand-text">
+          <div class="eyebrow"><span class="en">THE HANGING REALM</span><i></i><span>云上青绿山水</span></div>
+          <h1>太虚悬境</h1>
+          <p class="sub">浮于云海之上的万里江山</p>
+        </div>
+      </header>
+
+      <div class="topbar ui-item">
+        <div class="theme-switch" id="theme-switch" role="group" aria-label="天光变换"></div>
+        <div class="top-actions">
+          <button id="btn-audio" class="icon-btn" type="button" aria-pressed="false" title="云音：山风、流水与古琴 (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path class="wave" d="M15 9.2c1.2 1 1.2 4.6 0 5.6M17.6 6.8c2.6 2.3 2.6 8.1 0 10.4"/></svg>
+            <span>云音</span>
+          </button>
+          <button id="btn-tour" class="icon-btn" type="button" aria-pressed="false" title="自动巡游六景 (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+            <span>巡游</span>
+          </button>
+          <a id="lang-switch" class="icon-btn lang-btn" href="./index.html" hreflang="en" lang="en" title="English edition" aria-label="Switch to English edition">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9S14.8 18.4 12 21c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z"/></svg>
+            <span>EN</span>
+          </a>
+          <button id="btn-hide" class="icon-btn icon-only" type="button" title="隐去界面 (H)" aria-label="隐去界面">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2S21.5 12 21.5 12s-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="view-copy ui-item" aria-live="polite">
+        <div class="view-kicker">
+          <span class="view-index" id="view-index">壹</span>
+          <i></i>
+          <span class="view-en" id="view-en">THE HANGING REALM</span>
+        </div>
+        <h2 id="view-title">天阙远眺</h2>
+        <p class="verse" id="view-verse">九霄悬玉界，万仞立青冥。</p>
+        <p class="desc" id="view-desc"></p>
+      </section>
+
+      <nav class="views ui-item" id="views" aria-label="取景切换"></nav>
+
+      <div class="hint ui-item" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="5.5"/><path d="M12 7v3.2"/></svg>
+        <span>拖动环视</span><i></i><span>滚轮远近</span><i></i><span>右键平移</span>
+      </div>
+
+      <button id="btn-show" class="icon-btn icon-only show-ui-btn" type="button" title="显示界面 (H)" aria-label="显示界面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2S21.5 12 21.5 12s-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+      </button>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-sun" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-back" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-mid" aria-hidden="true"></div>
+        <div class="loader-ridge ridge-front" aria-hidden="true"></div>
+        <div class="loader-inner">
+          <div class="loader-seal" aria-hidden="true">太虚</div>
+          <div class="loader-title">太虚悬境</div>
+          <div class="loader-sub">裁云为山 <span>·</span> 引水成川 <span>·</span> 悬于九霄</div>
+          <div class="loader-bar"><i></i></div>
+          <div class="loader-note" id="loader-note">正在铺展青绿长卷…</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <noscript><div class="noscript">此境需启用 JavaScript 与 WebGL 方可展开。</div></noscript>
+    </div>
+  </body>
+</html>
