@@ -1,0 +1,31 @@
+{
+  "file": "the-hanging-realm.mp4",
+  "duration": 28,
+  "sizeBytes": 42996789,
+  "bitrate": 12284796,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pixFmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 672,
+    "colorRange": "tv",
+    "colorSpace": "bt709",
+    "colorPrimaries": "bt709",
+    "colorTransfer": "bt709"
+  },
+  "audio": {
+    "codec": "aac",
+    "profile": "LC",
+    "sampleRate": 48000,
+    "channels": 2,
+    "channelLayout": "stereo",
+    "bitrate": 192354,
+    "loudnessLUFS": -16.04,
+    "truePeakDBTP": -2.09,
+    "lra": 3.1
+  },
+  "siteUrlInFilm": "guoyunfeifeifei.github.io/taixu-hanging-realm"
+}

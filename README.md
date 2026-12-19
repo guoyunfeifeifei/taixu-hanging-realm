@@ -16,6 +16,18 @@ A colossal Chinese shanshui fairyland suspended above a sea of clouds, built pro
 
 Both pages share the same WebGL scene and differ only in copy. A globe button in the top bar switches language. In the English edition, interface labels, view captions, toasts, page metadata, number plaques on the buildings and the sound controls are all in English.
 
+## Film
+
+A 28 second English-only film, *The Hanging Realm*, was rendered from this world at 1920 × 1080 and 24 fps with an original procedural soundtrack. The storyboard moves through extreme wide, medium, close and extreme close-up shots.
+
+- Final film (kept locally, not committed because of size): `video/final/the-hanging-realm.mp4` (28.00 s, 672 frames, H.264 High, yuv420p, BT.709, AAC 48 kHz stereo, about -16 LUFS).
+- Storyboard: `video/storyboard.md` and `video/storyboard.jpg`.
+- Poster: `video/poster.jpg`.
+- QA contact sheet and stills: `video/qa-sheet.jpg` and `video/stills/`.
+- Rebuild the film: `npm run video` (requirements and pipeline details in `video/README.md`).
+
+![Storyboard](video/storyboard.jpg)
+
 ## Run it
 
 ```bash
@@ -141,6 +153,10 @@ scripts/
   browser.mjs               local Chromium lookup used by the test scripts
   shoot.mjs                 starts vite preview and captures the stills in screenshots/
   qa.mjs                    bilingual desktop and mobile smoke test
+  video-render.mjs          frame capture, soundtrack render, loudnorm encode and QA for the film
+  video_graphics.py         storyboard sheet and QA contact sheet
+video.html, src/video.*     fixed 1920x1080 English capture stage, overlays and Web Audio soundtrack
+video/                      storyboard, poster, stills, QA sheet and local final MP4
 screenshots/                final captured stills
 ```
 

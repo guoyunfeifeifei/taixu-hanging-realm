@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1" />
+    <title>The Hanging Realm · Film Capture Stage</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/video.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="film-canvas" width="1920" height="1080"></canvas>
+      <div class="film-scrim film-scrim-top" id="scrim-top"></div>
+      <div class="film-scrim film-scrim-bottom" id="scrim-bottom"></div>
+      <div class="film-vignette" id="film-vignette"></div>
+      <div class="film-grain" id="film-grain"></div>
+
+      <header class="film-head" id="film-head">
+        <div class="film-brand">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="28.5" cy="11.5" r="5" fill="#ffdca4"/><path d="M5.5 31.5l7.2-11.4 5.2 6.2 6.4-10.4 10.2 15.6" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 36.5c6.2-3.2 10.4-3.2 15.2 0s9 3.2 14.8 0" fill="none" stroke="#ffe9cd" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span>The Hanging Realm</span>
+        </div>
+        <div class="film-slate">
+          <span id="slate-shot">01 / 07</span><i></i><span id="slate-type">EXTREME WIDE</span><i></i><span id="slate-mood">DAWN</span>
+        </div>
+      </header>
+
+      <section class="title-card" id="title-card">
+        <div class="title-kicker" id="title-kicker">TAIXU · A CELESTIAL LANDSCAPE</div>
+        <h1 id="title-main">The Hanging Realm</h1>
+        <p class="title-sub" id="title-sub">A world adrift above the clouds</p>
+      </section>
+
+      <section class="lower-third" id="lower-third">
+        <div class="lt-kicker"><span id="lt-num">SHOT 02</span><i></i><span id="lt-type">MEDIUM</span><i></i><span id="lt-mood">CELADON</span></div>
+        <h2 id="lt-title">The Cloud Stair</h2>
+        <p class="lt-line" id="lt-line"></p>
+      </section>
+
+      <section class="end-card" id="end-card">
+        <div class="end-kicker" id="end-kicker">A PROCEDURAL LANDSCAPE IN THREE.JS</div>
+        <h1 id="end-title">The Hanging Realm</h1>
+        <p class="end-sub" id="end-sub">A world adrift above the clouds.</p>
+        <div class="end-rule" id="end-rule"></div>
+        <div class="end-meta" id="end-meta">Six views · Four moods · One floating world</div>
+        <div class="end-url" id="end-url"></div>
+        <div class="end-alt" id="end-alt">English edition at the root · Chinese edition at /zh.html</div>
+        <div class="end-credit" id="end-credit">Procedural world, camera and sound · Three.js + Web Audio</div>
+      </section>
+
+      <footer class="film-foot" id="film-foot">
+        <div class="film-progress"><i id="film-progress-fill"></i></div>
+        <div class="film-time"><span id="film-time-cur">00:00</span> / 00:28</div>
+      </footer>
+
+      <div id="black-fade"></div>
+      <div id="boot"><div class="boot-inner"><div class="boot-mark">THE HANGING REALM</div><div class="boot-note" id="boot-note">Preparing the film...</div></div></div>
+    </div>
+    <script type="module" src="./src/video.js"></script>
+  </body>
+</html>
