@@ -514,7 +514,7 @@ body.ready .hint { animation: uiIn 0.9s var(--ease) 0.95s both; }
 /* ---------------- bilingual edition additions ---------------- */
 .lang-btn { text-decoration: none; }
 .lang-btn[aria-pressed] { color: inherit; }
-.lang-btn span { font-family: 'Noto Serif SC', 'Noto Serif SC', serif; letter-spacing: 0.04em; }
+.lang-btn span { font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', serif; letter-spacing: 0.04em; }
 .seal.seal-en { width: 42px; height: 46px; padding: 5px 6px; align-items: center; justify-content: center; }
 .seal.seal-en svg { width: 100%; height: 100%; display: block; }
 .loader-seal.seal-en { padding: 7px; writing-mode: horizontal-tb; letter-spacing: 0; }

@@ -1,9 +1,6 @@
-import '@fontsource/noto-serif-sc/400.css';
-import '@fontsource/noto-serif-sc/600.css';
-import '@fontsource/ma-shan-zheng/400.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import './style.css';
 
 import * as THREE from 'three';
@@ -74,13 +71,25 @@ function showToast(text) {
 // Build world
 // ---------------------------------------------------------------------------
 async function init() {
-  // fonts for plaques and UI calligraphy
-  await Promise.all([
-    document.fonts.load('400 64px "Ma Shan Zheng"', '太虚悬境天阙宫南天门映月亭承露殿紫宸殿桃源居瀛洲台蓬莱东屿'),
-    document.fonts.load('600 24px "Noto Serif SC"', '太虚悬境'),
+  // Chinese fonts are only fetched on the Chinese page; the English page ships Latin fonts only.
+  if (EDITION === 'zh') {
+    await Promise.all([
+      import('@fontsource/noto-serif-sc/400.css'),
+      import('@fontsource/noto-serif-sc/600.css'),
+      import('@fontsource/ma-shan-zheng/400.css')
+    ]).catch(() => {});
+  }
+  const fontLoads = [
     document.fonts.load('600 44px "Cormorant Garamond"', 'CELESTIAL PALACE GATE OF HEAVEN'),
     document.fonts.load('italic 500 20px "Cormorant Garamond"', 'The Hanging Realm')
-  ]).catch(() => {});
+  ];
+  if (EDITION === 'zh') {
+    fontLoads.push(
+      document.fonts.load('400 64px "Ma Shan Zheng"', '太虚悬境天阙宫南天门映月亭承露殿紫宸殿桃源居瀛洲台蓬莱东屿'),
+      document.fonts.load('600 24px "Noto Serif SC"', '太虚悬境')
+    );
+  }
+  await Promise.all(fontLoads).catch(() => {});
   setLoaderNote(STR.loader.start);
   await nextFrame();
 
